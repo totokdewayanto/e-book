@@ -1,7 +1,7 @@
 import { Section } from './parser';
 
 export function generateHTML(docTitle: string, rawSections: Section[]) {
-  const sections = rawSections.filter(s => s.title !== '' && !s.isMainTitle);
+  const sections = rawSections.filter(s => s.content.trim() !== '');
   const css = `
     :root {
       --bg: #ffffff;

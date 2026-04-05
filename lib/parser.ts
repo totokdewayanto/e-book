@@ -73,12 +73,11 @@ export function parseMarkdownToSections(md: string) {
   flushSection();
 
   sections.forEach(sec => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const renderer: Record<string, (...args: any[]) => any> = {};
+    const renderer: any = {};
     sec.toc = [];
     let tocIndex = 0;
     
-    renderer.heading = function(token: string | { text: string; depth: number }, depthArg?: number) {
+    renderer.heading = function(token: any, depthArg?: number) {
       let text = '';
       let depth = 1;
       if (typeof token === 'object' && token !== null && 'depth' in token) {
@@ -98,7 +97,7 @@ export function parseMarkdownToSections(md: string) {
       return `<h${depth} class="art-h${depth}">${text}</h${depth}>\n`;
     };
     
-    renderer.code = function(token: string | { text: string; lang?: string }, langArg?: string) {
+    renderer.code = function(token: any, langArg?: string) {
       let text = '';
       let lang = '';
       if (typeof token === 'object' && token !== null && 'text' in token) {
@@ -114,7 +113,7 @@ export function parseMarkdownToSections(md: string) {
       </div>`;
     };
     
-    renderer.image = function(token: string | { href: string; title?: string; text?: string }, titleArg?: string, textArg?: string) {
+    renderer.image = function(token: any, titleArg?: string, textArg?: string) {
       let href = '';
       let title = '';
       let text = '';
@@ -127,10 +126,10 @@ export function parseMarkdownToSections(md: string) {
         title = titleArg || '';
         text = textArg || '';
       }
-      return `<img src="${href}" alt="${text}" title="${title}" class="responsive-img" />`;
+      return `<img src="${href}" alt="${text}" title="${title}" class="responsive-img" referrerpolicy="no-referrer" loading="lazy" />`;
     };
     
-    renderer.link = function(token: string | { href: string; title?: string; text?: string }, titleArg?: string, textArg?: string) {
+    renderer.link = function(token: any, titleArg?: string, textArg?: string) {
       let href = '';
       let title = '';
       let text = '';
