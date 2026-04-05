@@ -1,0 +1,5 @@
+{
+  "name": "E-Book HTML Generator",
+  "description": "A markdown to HTML converter that builds a single-file interactive document with navigation and TOC.",
+  "requestFramePermissions": []
+}
