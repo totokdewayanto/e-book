@@ -1,5 +1,8 @@
 {
   "name": "E-Book HTML Generator",
   "description": "A markdown to HTML converter that builds a single-file interactive document with navigation and TOC.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
